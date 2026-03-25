@@ -1,0 +1,62 @@
+// ============================================
+// Harry Potter "Hedwig's Theme" – EDM Remix
+// ============================================
+
+// --- KICK & DRUMS (3/4 waltz feel → EDM hybrid) ---
+stack(
+  // s("bd ~ bd bd ~ bd").gain(1.1),
+  // s("~ sd ~ ~ sd ~").gain(0.85),
+  // s("hh*12").gain(0.3).pan(sine.range(0.2,0.8)),
+  // s("oh(3,12)").gain(0.35), 
+
+// // --- BASS LINE ---
+//   note("B1 ~ ~ F2 ~ ~ G2 ~ ~ E2 ~ ~ E2 ~ ~ F2 ~ ~")
+//     .s("sawtooth")
+//     .lpf(350).lpq(8)
+//     .gain(0.95)
+//     .slow(2),
+
+// --- HEDWIG'S LEAD MELODY ---
+// Iconic celesta/piano line translated to synth
+  note("B4 ~ E5 ~ G5 F#5 ~ E5 B5 ~ A5 ~ ~ F#5 ~ ~ ~ F#5 ~ D#5 ~ E5 ~ B4 ~ ~ ~ ~")
+    .s("triangle")
+    .lpf(3000)
+    .delay(0.35).delaytime(0.333).delayfeedback(0.4)
+    .gain(0.85)
+    .room(0.6)
+    .slow(3),
+
+// // --- COUNTER MELODY ---
+//   note("E4 ~ ~ G4 ~ ~ F#4 ~ ~ F4 ~ ~ E5 ~ G5 ~ A5 ~ ~")
+//     .s("sine")
+//     .gain(0.45)
+//     .delay(0.2).delaytime(0.375).delayfeedback(0.3)
+//     .slow(3),
+
+// --- CHORD PADS (mysterious, shimmering) ---
+  note("<Em4 Am4 C4 B4>")
+    .s("sawtooth")
+    .lpf(sine.range(500, 2200).slow(8))
+    .gain(0.28)
+    .room(0.95)
+    .slow(4),
+
+// // --- STACCATO BRASS STABS ---
+//   note("B3 ~ ~ ~ F3 ~ ~ ~ G3 ~ ~ ~ E3 ~ ~ ~")
+//     .s("sawtooth")
+//     .lpf(2200).lpq(5)
+//     .gain(0.55)
+//     .attack(0.005).release(0.12)
+//     .slow(2),
+
+// --- CELESTA-STYLE SPARKLE ---
+  note("B6 E6 G6 F#6 B6 A6 F#6 B6")
+    .s("sine")
+    .gain(0.28)
+    .delay(0.5).delaytime(0.333).delayfeedback(0.45)
+    .fast(1.5),
+
+// --- MAGICAL RISER FX ---
+  s("udu").speed(sine.range(0.3, 3).slow(6)).gain(0.15)
+
+).cpm(25)
