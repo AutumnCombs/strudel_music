@@ -1,0 +1,63 @@
+// ============================================
+// LOTR "The Fellowship Theme" (In Dreams /
+// The Shire reprise) – EDM Remix
+// ============================================
+
+// --- KICK & DRUMS ---
+stack(
+  s("bd*4").gain(1.1),
+  s("~ sd ~ sd").gain(0.85),
+  s("hh*16").gain(0.3).pan(sine.range(0.2, 0.8)),
+  s("oh(5,16)").gain(0.35),                         
+
+// --- EPIC BASS DROP ---
+  note("A1 A1 F1 F1 C2 C2 G1 G1")
+    .s("sawtooth")
+    .lpf(300).lpq(10)
+    .gain(1.0)
+    .slow(2),
+
+// --- FELLOWSHIP LEAD MELODY ---
+// The bold, heroic horn-like theme
+  note("A4 C5 D5 [E5 D5] C5 A4 ~ A4 C5 E5 G5 [F5 E5] D5 ~ ~ ~")
+    .s("square")
+    .lpf(1800)
+    .delay(0.3).delaytime(0.375).delayfeedback(0.45)
+    .gain(0.8)
+    .room(0.5)
+    .slow(2),
+
+// --- COUNTER MELODY (uplifting response phrase) ---
+  note("E4 ~ G4 ~ A4 ~ C5 ~ B4 ~ A4 G4 ~ F4 E4 ~")
+    .s("triangle")
+    .gain(0.5)
+    .delay(0.2).delaytime(0.25).delayfeedback(0.3)
+    .slow(2),
+
+// --- CHORD PADS (epic, swelling) ---
+  note("<Am4 F4 C4 G4>")
+    .s("sawtooth")
+    .lpf(sine.range(400, 2400).slow(6))
+    .gain(0.35)
+    .room(0.9)
+    .slow(4),
+
+// --- BRASS-STYLE STAB (punchy EDM hits) ---
+  note("A3 ~ ~ F3 ~ ~ C3 ~ ~ G3 ~ ~")
+    .s("sawtooth")
+    .lpf(2000).lpq(4)
+    .gain(0.6)
+    .attack(0.01).release(0.15)
+    .slow(2),
+
+// --- ARPEGGIO SHIMMER ---
+  note("A5 C6 E6 G6 A6 G6 E6 C6")
+    .s("sine")
+    .gain(0.3)
+    .delay(0.5).delaytime(0.333).delayfeedback(0.4)
+    .fast(2),
+
+// --- RISER / TENSION FX ---
+  s("udu").speed(sine.range(0.4, 2.5).slow(8)).gain(0.18)
+
+).cpm(40)
